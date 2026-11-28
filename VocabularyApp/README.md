@@ -57,9 +57,17 @@ it joins that folder's target(s) automatically.
 `English Vocabulary All Levels.xlsx`:
 
 ```
-pip install openpyxl
+pip install openpyxl pyyaml
+git clone --depth 1 https://github.com/globalwordnet/english-wordnet
 python3 Tools/convert_vocabulary.py "path/to/English Vocabulary All Levels.xlsx"
+python3 Tools/enrich_vocabulary.py --oewn english-wordnet/src/yaml
 ```
+
+Every word now has IPA, an English definition, one example sentence and a
+Turkish meaning. Sources, licenses and the attribution the app must show are
+in [`Tools/data/SOURCES.md`](Tools/data/SOURCES.md). Entries Claude wrote or
+corrected are marked `"needsReview": true` and listed in
+[`Tools/data/gaps.md`](Tools/data/gaps.md).
 
 What the spreadsheet contains today:
 
@@ -72,9 +80,10 @@ What the spreadsheet contains today:
 
 - Two sheets: **General Vocabulary** (Word, Turkish meaning) and **Verbs**
   (Word, Turkish meaning, IPA), each with A2 / B1 / B2 / C1 side by side.
-- **No English definitions and no example sentences** in either sheet. The
-  `definition` and `example` fields are `null` until a source is added.
-- **IPA only for verbs**; general vocabulary has none.
+- **No English definitions and no example sentences** in either sheet, and
+  **IPA only for verbs**. `Tools/enrich_vocabulary.py` fills these in from
+  Open English WordNet and from Claude-drafted entries in
+  `Tools/data/overrides.json` (see above).
 - Cleanup the script does: drops a stray header row in General C1, trims the
   trailing commas on 362 B2 meanings, merges 15 duplicate words in General C1
   and words that appear in both sheets at the same level (407 merges in total).

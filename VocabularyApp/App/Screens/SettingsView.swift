@@ -43,6 +43,19 @@ struct SettingsView: View {
                 } footer: {
                     Text("You'll only get word notifications between these hours.")
                 }
+
+                Section("About the word data") {
+                    // Required attribution: Open English WordNet is CC BY 4.0 and
+                    // derived from Princeton WordNet. See Tools/data/SOURCES.md.
+                    Text("Definitions, examples and pronunciations are partly based on Open English WordNet (CC BY 4.0) by the Open English WordNet team, which is derived from Princeton WordNet (© Princeton University).")
+                        .font(.footnote)
+                    Link("Open English WordNet",
+                         destination: URL(string: "https://en-word.net")!)
+                    Link("CC BY 4.0 license",
+                         destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!)
+                    Link("WordNet license",
+                         destination: URL(string: "https://wordnet.princeton.edu/license-and-commercial-use")!)
+                }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
